@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TierForge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>TierForge</h1>
+    </div>
+
+    <div class="list-controls">
+      <select id="listSelect" aria-label="Choisir une Tier List"></select>
+      <button id="newListBtn" class="btn btn-secondary" type="button">+ Nouvelle</button>
+      <button id="deleteListBtn" class="btn btn-danger-outline" type="button" title="Supprimer cette liste">Supprimer</button>
+    </div>
+
+    <div class="actions">
+      <button id="formatToggleBtn" class="btn btn-secondary" type="button">Format : Carré</button>
+      <button id="exportBtn" class="btn btn-primary" type="button">Exporter PNG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="title-bar">
+      <input
+        id="tierTitle"
+        type="text"
+        value="Ma Tier List"
+        placeholder="Nom de ta Tier List..."
+        aria-label="Titre de la Tier List"
+      />
+      <span id="storageBadge" class="badge">Stockage local prêt</span>
+    </div>
+
+    <!-- Les 7 rangées générées dynamiquement -->
+    <section id="tierBoard" class="tier-board" aria-label="Tableau de la Tier List"></section>
+
+    <!-- Réserve d'images à classer -->
+    <section class="dock">
+      <div class="dock-header">
+        <div>
+          <h2>Réserve d'images</h2>
+          <p class="dock-hint">Astuce : fais un screen (Win + Shift + S) puis appuie sur Ctrl + V ici. Double-clique sur un palier pour le renommer.</p>
+        </div>
+        <div class="dock-actions">
+          <span id="imageCount" class="badge">0 image</span>
+          <input id="imageInput" type="file" accept="image/*" multiple hidden />
+          <button id="addImagesBtn" class="btn btn-primary" type="button">+ Ajouter des images</button>
+        </div>
+      </div>
+
+      <div id="imagePool" class="image-pool">
+        <p class="empty-msg">Fais un screen (Win+Shift+S) puis Ctrl+V n'importe où ici, ou glisse tes images.</p>
+      </div>
+    </section>
+
+    <!-- Barre de sauvegarde / restauration -->
+    <footer class="backup-bar">
+      <span class="backup-info">Tes photos restent 100 % sur ton PC dans Firefox (IndexedDB).</span>
+      <div class="backup-actions">
+        <button id="backupBtn" class="btn btn-secondary" type="button">Sauvegarder tout (.json)</button>
+        <input id="restoreInput" type="file" accept=".json,application/json" hidden />
+        <button id="restoreBtn" class="btn btn-secondary" type="button">Restaurer (.json)</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
